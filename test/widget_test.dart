@@ -474,10 +474,10 @@ Future<void> main() async {
 
   testWidgets('Portal synchronously add portals to PortalProvider',
       (tester) async {
-    final firstChild =
-        Container(height: 42, width: 42, color: Colors.green.withOpacity(.5));
-    final firstPortal =
-        Container(height: 42, width: 42, color: Colors.red.withOpacity(.5));
+    final firstChild = Container(
+        height: 42, width: 42, color: Colors.green.withValues(alpha: .5));
+    final firstPortal = Container(
+        height: 42, width: 42, color: Colors.red.withValues(alpha: .5));
 
     await tester.pumpWidget(
       Boilerplate(
@@ -566,12 +566,12 @@ Future<void> main() async {
 
   testWidgets('Unmounting Portal removes it on PortalProvider synchronously',
       (tester) async {
-    final child =
-        Container(height: 42, width: 42, color: Colors.red.withOpacity(.5));
-    final newChild =
-        Container(height: 42, width: 42, color: Colors.purple.withOpacity(.5));
-    final portalChild =
-        Container(height: 42, width: 42, color: Colors.yellow.withOpacity(.5));
+    final child = Container(
+        height: 42, width: 42, color: Colors.red.withValues(alpha: .5));
+    final newChild = Container(
+        height: 42, width: 42, color: Colors.purple.withValues(alpha: .5));
+    final portalChild = Container(
+        height: 42, width: 42, color: Colors.yellow.withValues(alpha: .5));
 
     final portal = ValueNotifier<Widget>(
       Center(
@@ -676,10 +676,10 @@ Future<void> main() async {
   });
 
   testWidgets('visible defaults to true', (tester) async {
-    final child =
-        Container(height: 42, width: 42, color: Colors.red.withOpacity(.5));
-    final portal =
-        Container(height: 42, width: 42, color: Colors.yellow.withOpacity(.5));
+    final child = Container(
+        height: 42, width: 42, color: Colors.red.withValues(alpha: .5));
+    final portal = Container(
+        height: 42, width: 42, color: Colors.yellow.withValues(alpha: .5));
 
     await tester.pumpWidget(
       Boilerplate(
@@ -706,12 +706,12 @@ Future<void> main() async {
   testWidgets(
       'can insert a portal without rebuilding PortalProvider at the same time',
       (tester) async {
-    final first =
-        Container(height: 42, width: 42, color: Colors.green.withOpacity(.5));
-    final second =
-        Container(height: 42, width: 42, color: Colors.red.withOpacity(.5));
-    final portal =
-        Container(height: 42, width: 42, color: Colors.yellow.withOpacity(.5));
+    final first = Container(
+        height: 42, width: 42, color: Colors.green.withValues(alpha: .5));
+    final second = Container(
+        height: 42, width: 42, color: Colors.red.withValues(alpha: .5));
+    final portal = Container(
+        height: 42, width: 42, color: Colors.yellow.withValues(alpha: .5));
 
     final child = ValueNotifier<Widget>(first);
     final builder = ValueListenableBuilder<Widget>(
